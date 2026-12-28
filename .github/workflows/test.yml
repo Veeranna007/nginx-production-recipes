@@ -1,0 +1,12 @@
+name: Test recipes
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/make-cert.sh
+      - run: docker compose up -d
+      - run: sleep 5 && python3 scripts/test.py
+      - if: failure()
+        run: docker compose logs
